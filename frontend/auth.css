@@ -1,0 +1,292 @@
+:root {
+  --bg: #07131f;
+  --panel: rgba(10, 20, 34, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #edf6ff;
+  --muted: #9fb2c7;
+  --accent: #6ee7c8;
+  --accent-2: #4aa9ff;
+  --error: #ff6b6b;
+  --success: #51cf66;
+  --shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+  --radius: 22px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@keyframes slideDownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInForm {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-body {
+  color: var(--text);
+  background-image: url('/imagenes/estudiar psicologia.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.auth-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(6, 16, 26, 0.72) 0%, rgba(7, 19, 31, 0.85) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  animation: slideDownFadeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-card {
+  background: linear-gradient(135deg, rgba(10, 20, 34, 0.92), rgba(7, 19, 31, 0.95));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(110, 231, 200, 0.2);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: slideDownFadeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.auth-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(110, 231, 200, 0.1);
+  animation: slideDownFadeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  border: 0;
+  background: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-tab-btn:hover {
+  color: var(--accent);
+}
+
+.auth-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+}
+
+.auth-form {
+  display: none;
+  animation: slideInForm 0.4s ease-out;
+}
+
+.auth-form.active {
+  display: block;
+  animation: slideInForm 0.4s ease-out;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  animation: slideDownFadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: both;
+}
+
+.auth-form.active .form-group:nth-child(1) { animation-delay: 0.3s; }
+.auth-form.active .form-group:nth-child(2) { animation-delay: 0.35s; }
+.auth-form.active .form-group:nth-child(3) { animation-delay: 0.4s; }
+.auth-form.active .form-group:nth-child(4) { animation-delay: 0.45s; }
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.form-group input {
+  width: 100%;
+  border: 1px solid rgba(110, 231, 200, 0.15);
+  background: rgba(4, 10, 18, 0.6);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.form-group input:hover {
+  border-color: rgba(110, 231, 200, 0.3);
+  background: rgba(4, 10, 18, 0.7);
+}
+
+.form-group input:focus {
+  outline: 0;
+  border-color: var(--accent);
+  background: rgba(4, 10, 18, 0.8);
+  box-shadow: 0 0 0 3px rgba(110, 231, 200, 0.1);
+}
+
+.form-group input::placeholder {
+  color: rgba(237, 246, 255, 0.4);
+}
+
+.form-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth-button {
+  width: 100%;
+  border: 0;
+  background: linear-gradient(135deg, var(--accent), #8cf0db);
+  color: #04221a;
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-top: 8px;
+  box-shadow: 0 4px 16px rgba(110, 231, 200, 0.2);
+  animation: slideDownFadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(110, 231, 200, 0.3);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+}
+
+.auth-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  color: #ff8787;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: slideDownFadeIn 0.4s ease-out;
+}
+
+.auth-error.hidden {
+  display: none;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(110, 231, 200, 0.1);
+  text-align: center;
+  animation: slideDownFadeIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+}
+
+.auth-footer p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .auth-header h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "38e46060-ebf1-4f0f-9981-8d00926aaaf1",
+      "name": "Usuario Prueba",
+      "email": "prueba.1777985513@example.com",
+      "salt": "de563be543c7c55af0ff8ab8bd09f601",
+      "passwordHash": "b99204c68702b51da5d8ce65fb47f66ea674da2aff222b9f924fd3d48a945585eec66d52b05ad8a9a4d839d9a765161f84f2b002a4d1d1d990ce15941699baef",
+      "createdAt": "2026-05-05T12:51:53.317Z"
+    }
+  ]
+}
